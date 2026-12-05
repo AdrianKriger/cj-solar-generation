@@ -1,13 +1,13 @@
-# cj-solar-generation (`EnergySolar`)
+## cj-solar-generation (`EnergySolar`)
 
 A CityJSON 2.0 extension for representing solar photovoltaic (PV) and solar thermal installations.
 
-## Scope & Future Space
+### Scope & Future Space
 
 * **Current scope (`v0.1.0`):** Solar installations modeled as `BuildingInstallation` objects linked to parent `Building` objects.
 * **Future extensions:** Building-integrated photovoltaics (BIPV) embedded directly in building surfaces (façades, windows, roofs) and solar installations integrated into transport infrastructure (e.g., roads).
 
-## Attributes (`BuildingInstallation`)
+### Attributes (`BuildingInstallation`)
 
 * **Classification:** `+solar-generatorSource`, `+solar-generatorMethod`, `+solar-generatorType`
 * **Source & mounting details:** `+solar-outputElectricity`, `+solar-outputHeat`, `+solar-outputHotWater`, `+solar-tracking`, `+solar-location`
