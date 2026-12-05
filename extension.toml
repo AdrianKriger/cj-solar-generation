@@ -1,0 +1,10 @@
+[extension]
+name = "EnergySolar"
+version = "0.1.0"
+versionCityJSON = "2.0"
+url = "https://github.com/AdrianKriger/cj-solar-generation/solar-generation.ext.json"
+description = "CityJSON 2.0 extension for solar installations on CityObjects."
+scope = "BuildingInstallation"
+keywords = ["solar generation", "energy"]
+license = "MIT"
+authors = ["Adrian Kriger"]
