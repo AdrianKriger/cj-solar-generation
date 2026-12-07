@@ -4,16 +4,18 @@
   "url": "https://cityjson.github.io/extensions/solar-generation/0.1.0/solar-generation.ext.json",
   "version": "0.1.0",
   "versionCityJSON": "2.0",
-  "description": "Extension for solar installations on CityObjects",
+  "description": "Extension for solar energy installations on CityObjects (v0.1.0 targets BuildingInstallation; structured for future BIPV, road, and ground-mounted support).",
   "definitions": {
-    "Solar-Measure": {
+    "Solar-PowerMeasure": {
       "type": "object",
       "properties": {
         "+solar-value": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0
         },
         "+solar-uom": {
-          "type": "string"
+          "type": "string",
+          "enum": ["W", "kW", "kWp", "kWth", "MW", "MWp", "MWth"]
         }
       },
       "required": [
@@ -21,70 +23,128 @@
         "+solar-uom"
       ],
       "additionalProperties": false
+    },
+    "Solar-AreaMeasure": {
+      "type": "object",
+      "properties": {
+        "+solar-value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "+solar-uom": {
+          "type": "string",
+          "enum": ["m2", "ft2", "ha"]
+        }
+      },
+      "required": [
+        "+solar-value",
+        "+solar-uom"
+      ],
+      "additionalProperties": false
+    },
+    "Solar-InstallationProperties": {
+      "type": "object",
+      "properties": {
+        "+solar-generatorMethod": {
+          "type": ["string", "null"],
+          "enum": ["photovoltaic", "thermal", "hybrid_pvt", null],
+          "description": "Energy conversion or collector method."
+        },
+        "+solar-generatorType": {
+          "type": ["string", "null"],
+          "enum": [
+            "solar_photovoltaic_panel",
+            "solar_thermal_collector",
+            "building_integrated_pv",
+            "solar_shingle",
+            "solar_window",
+            "solar_pavement",
+            "solar_noise_barrier",
+            null
+          ],
+          "description": "Specific installation, collector, or integrated PV element type."
+        },
+        "+solar-integrationMode": {
+          "type": ["string", "null"],
+          "enum": ["mounted", "integrated", null],
+          "description": "Whether the system is rack-mounted onto a host or structurally integrated (e.g., BIPV, solar road)."
+        },
+        "+solar-outputElectricity": {
+          "type": ["string", "null"],
+          "description": "Raw electricity output tag from source data (e.g., OSM generator:output:electricity); not measured generation."
+        },
+        "+solar-outputHeat": {
+          "type": ["string", "null"],
+          "description": "Raw heat output tag from source data (e.g., OSM generator:output:heat); not measured generation."
+        },
+        "+solar-outputHotWater": {
+          "type": ["string", "null"],
+          "description": "Raw hot water output tag from source data (e.g., OSM generator:output:hot_water); not measured generation."
+        },
+        "+solar-tracking": {
+          "type": ["string", "null"],
+          "enum": ["fixed", "single_axis", "dual_axis", null],
+          "description": "Solar tracking mode tag from source data."
+        },
+        "+solar-location": {
+          "type": ["string", "null"],
+          "enum": [
+            "roof",
+            "facade",
+            "wall",
+            "balcony",
+            "window",
+            "canopy",
+            "pavement",
+            "roadway",
+            "noise_barrier",
+            "ground",
+            "water",
+            null
+          ],
+          "description": "Physical placement or host surface context."
+        },
+        "+solar-ratedCapacity": {
+          "oneOf": [
+            { "$ref": "#/definitions/Solar-PowerMeasure" },
+            { "type": "null" }
+          ],
+          "description": "Rated electrical or thermal capacity with unit of measure (e.g., kW, kWp, kWth)."
+        },
+        "+solar-moduleArea": {
+          "oneOf": [
+            { "$ref": "#/definitions/Solar-AreaMeasure" },
+            { "type": "null" }
+          ],
+          "description": "Total active photovoltaic module area, excluding host surface area."
+        },
+        "+solar-apertureArea": {
+          "oneOf": [
+            { "$ref": "#/definitions/Solar-AreaMeasure" },
+            { "type": "null" }
+          ],
+          "description": "Total solar thermal collector aperture area, excluding host surface area."
+        },
+        "+solar-azimuth": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 360,
+          "description": "Orientation azimuth in degrees clockwise from True North (0/360 = North, 90 = East, 180 = South, 270 = West)."
+        },
+        "+solar-inclination": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 90,
+          "description": "Tilt/inclination in degrees from horizontal (0 = flat/horizontal, 90 = vertical facade)."
+        }
+      }
     }
   },
   "extraRootProperties": {},
   "extraSemanticSurfaces": {},
   "extraAttributes": {
     "BuildingInstallation": {
-      "+solar-generatorSource": {
-        "type": ["string", "null"],
-        "description": "Energy source (e.g., solar)."
-      },
-      "+solar-generatorMethod": {
-        "type": ["string", "null"],
-        "description": "Generation or collector method (e.g., photovoltaic, thermal)."
-      },
-      "+solar-generatorType": {
-        "type": ["string", "null"],
-        "description": "Specific installation or collector type (e.g., solar_photovoltaic_panel, solar_thermal_collector)."
-      },
-      "+solar-outputElectricity": {
-        "type": ["string", "null"],
-        "description": "Raw electricity output tag from source data."
-      },
-      "+solar-outputHeat": {
-        "type": ["string", "null"],
-        "description": "Raw heat output tag from source data."
-      },
-      "+solar-outputHotWater": {
-        "type": ["string", "null"],
-        "description": "Raw hot water output tag from source data."
-      },
-      "+solar-tracking": {
-        "type": ["string", "null"],
-        "description": "Solar tracking mode tag from source data."
-      },
-      "+solar-location": {
-        "type": ["string", "null"],
-        "description": "Installation location tag from source data."
-      },
-      "+solar-ratedCapacity": {
-        "oneOf": [
-          { "$ref": "#/definitions/Solar-Measure" },
-          { "type": "null" }
-        ],
-        "description": "Rated electrical or thermal capacity with unit of measure (e.g., kW, kWp, kWth)."
-      },
-      "+solar-area": {
-        "oneOf": [
-          { "$ref": "#/definitions/Solar-Measure" },
-          { "type": "null" }
-        ],
-        "description": "Installation or collector area with unit of measure (e.g., m2)."
-      },
-      "+solar-azimuth": {
-        "type": ["number", "null"],
-        "minimum": 0,
-        "maximum": 360,
-        "description": "Orientation azimuth in degrees clockwise from North."
-      },
-      "+solar-inclination": {
-        "type": ["number", "null"],
-        "minimum": 0,
-        "maximum": 90,
-        "description": "Tilt/inclination in degrees from horizontal."
-      }
+      "$ref": "#/definitions/Solar-InstallationProperties/properties"
     }
   },
   "extraCityObjects": {}

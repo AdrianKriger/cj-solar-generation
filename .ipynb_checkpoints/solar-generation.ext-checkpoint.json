@@ -1,0 +1,91 @@
+{
+  "type": "CityJSONExtension",
+  "name": "EnergySolar",
+  "url": "https://cityjson.github.io/extensions/solar-generation/0.1.0/solar-generation.ext.json",
+  "version": "0.1.0",
+  "versionCityJSON": "2.0",
+  "description": "Extension for solar installations on CityObjects",
+  "definitions": {
+    "Solar-Measure": {
+      "type": "object",
+      "properties": {
+        "+solar-value": {
+          "type": "number"
+        },
+        "+solar-uom": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "+solar-value",
+        "+solar-uom"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "extraRootProperties": {},
+  "extraSemanticSurfaces": {},
+  "extraAttributes": {
+    "BuildingInstallation": {
+      "+solar-generatorSource": {
+        "type": ["string", "null"],
+        "description": "Energy source (e.g., solar)."
+      },
+      "+solar-generatorMethod": {
+        "type": ["string", "null"],
+        "description": "Generation or collector method (e.g., photovoltaic, thermal)."
+      },
+      "+solar-generatorType": {
+        "type": ["string", "null"],
+        "description": "Specific installation or collector type (e.g., solar_photovoltaic_panel, solar_thermal_collector)."
+      },
+      "+solar-outputElectricity": {
+        "type": ["string", "null"],
+        "description": "Raw electricity output tag from source data."
+      },
+      "+solar-outputHeat": {
+        "type": ["string", "null"],
+        "description": "Raw heat output tag from source data."
+      },
+      "+solar-outputHotWater": {
+        "type": ["string", "null"],
+        "description": "Raw hot water output tag from source data."
+      },
+      "+solar-tracking": {
+        "type": ["string", "null"],
+        "description": "Solar tracking mode tag from source data."
+      },
+      "+solar-location": {
+        "type": ["string", "null"],
+        "description": "Installation location tag from source data."
+      },
+      "+solar-ratedCapacity": {
+        "oneOf": [
+          { "$ref": "#/definitions/Solar-Measure" },
+          { "type": "null" }
+        ],
+        "description": "Rated electrical or thermal capacity with unit of measure (e.g., kW, kWp, kWth)."
+      },
+      "+solar-area": {
+        "oneOf": [
+          { "$ref": "#/definitions/Solar-Measure" },
+          { "type": "null" }
+        ],
+        "description": "Installation or collector area with unit of measure (e.g., m2)."
+      },
+      "+solar-azimuth": {
+        "type": ["number", "null"],
+        "minimum": 0,
+        "maximum": 360,
+        "description": "Orientation azimuth in degrees clockwise from North."
+      },
+      "+solar-inclination": {
+        "type": ["number", "null"],
+        "minimum": 0,
+        "maximum": 90,
+        "description": "Tilt/inclination in degrees from horizontal."
+      }
+    }
+  },
+  "extraCityObjects": {}
+}
