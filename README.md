@@ -5,4 +5,4 @@ A CityJSON 2.0 extension (`v0.1.0`) for solar photovoltaic (PV) and solar therma
 ### Scope & Future Space
 
 * **Current scope (`v0.1.0`):** Solar installations modeled as `BuildingInstallation` objects linked to parent `Building` objects ONLY. See [`solar-generation.ext.json`](./solar-generation.ext.json) for attribute definitions.
-* **Future:** Building-integrated photovoltaics (BIPV) on building surfaces (façades, windows, roofs) and solar installations on transport infrastructure (e.g., roads).
+* **Future:** Ground arrays and Integrated photovoltaics (e.g.: BIPV on building surfaces - façades, windows, roofs, etc. and transport infrastructure - roads)
