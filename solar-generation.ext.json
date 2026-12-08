@@ -67,7 +67,7 @@
         "+solar-integrationMode": {
           "type": ["string", "null"],
           "enum": ["mounted", "integrated", null],
-          "description": "Whether the system is rack-mounted onto a host or structurally integrated (e.g., BIPV, solar road)."
+            "description": "Whether the system is rack-mounted onto a host or structurally integrated (e.g., BIPV, solar road). Explicit rule: 'mounted' corresponds to a separate BuildingInstallation object; 'integrated' corresponds to a surface within a host object."
         },
         "+solar-outputElectricity": {
           "type": ["string", "null"],
