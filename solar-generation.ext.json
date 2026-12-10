@@ -1,8 +1,8 @@
 {
   "type": "CityJSONExtension",
   "name": "EnergySolar",
-  "url": "https://cityjson.github.io/extensions/solar-generation/0.1.0/solar-generation.ext.json",
-  "version": "0.1.0",
+  "url": "https://raw.githubusercontent.com/AdrianKriger/cj-solar-generation/refs/heads/main/cj-solar-generation.ext.json",
+  "version": "0.1",
   "versionCityJSON": "2.0",
   "description": "Extension for solar energy installations on CityObjects (v0.1.0 targets BuildingInstallation; structured for future BIPV, road, and ground-mounted support).",
   "definitions": {
